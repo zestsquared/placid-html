@@ -1,56 +1,110 @@
-## Getting Started
+# Bilingual infrastructure website
 
-We provide a sample app using HTML that you can deploy on App Platform. These steps will get this sample application running for you using App Platform.
+A responsive, static German/English one-page website. No build step or framework required.
 
-**Note: Following these steps may result in charges for the use of DigitalOcean services.**
+## Before publishing: edit these values
 
-### Requirements
+Open `script.js` and update:
 
-* You need a DigitalOcean account. If you don't already have one, you can sign up at https://cloud.digitalocean.com/registrations/new.
+- `brand`: final company/brand name
+- `email`: real business contact email
+- `linkedin`: real company or professional LinkedIn URL
+- `defaultLanguage`: `de` or `en`
 
-## Deploying the App
+Also update the page title and meta description in `index.html` if the final brand or positioning changes.
 
-Click this button to deploy the app to the DigitalOcean App Platform. If you are not logged in, you will be prompted to log in with your DigitalOcean account.
+## Important legal launch checklist (Germany)
 
-[![Deploy to DigitalOcean](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/digitalocean/sample-html/tree/main)
+The `impressum.html` and `datenschutz.html` files are deliberately placeholders. Replace them before making the site publicly available. Have the legal details and privacy text checked for your actual business and services. In particular, consider hosting logs, contact email processing, fonts, analytics, cookies, and any third-party services. The current page loads Google Fonts; self-host the fonts or remove the Google Fonts links if you want to avoid that third-party request.
 
-Using this button disables the ability to automatically re-deploy your app when pushing to a branch or tag in your repository as you are using this repo directly.
+Do not publish placeholder contact details or claim certifications, customer references, response times, security guarantees or service coverage you cannot substantiate.
 
-If you want to automatically re-deploy your app, [fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) the GitHub repository to your account so that you have a copy of it stored to the cloud. Click the **Fork** button in the GitHub repository and follow the on-screen instructions.
+## Local preview
 
-After forking the repo, you should now be viewing this README in your own GitHub org (e.g. `https://github.com/<your-org>/sample-html`). To deploy the new repo, visit https://cloud.digitalocean.com/apps and click **Create App**. Then, click **GitHub**, select the repository you created and select the `main` branch. App Platform will inspect the code, automatically detect the kind of component to create, and use the correct buildpack to create and deploy a container.
+Open `index.html` in a browser. For a more realistic local preview, run from this directory:
 
-After clicking the **Deploy to DigitalOcean** button or completing the instructions above to fork the repo, follow these steps:
+```bash
+python3 -m http.server 8080
+```
 
-1. Configure the app such as specifying HTTP routes, environment variables or adding a database.
-1. Provide a name for your app and select which region you want to deploy your app to and click **Next**. The closest region to you should be selected by default. All App Platform apps are routed through a global CDN. So this will not affect your app performance, unless it needs to talk to external services.
-1. On the following screen, leave all the fields as they are and click **Next**.
-1. Confirm your **Plan** settings and how many containers you want to launch and click **Launch Basic/Pro App**.
-1. You should see a "Building..." progress indicator. You can click **View Logs** to see more details of the build.
-1. It can take a few minutes for the build to finish, but you can follow the progress in the **Deployments** tab.
-1. Once the build completes successfully, click the **Live App** link in the header and you should see your running application in a new tab, displaying the home page.
+Then visit `http://localhost:8080`.
 
-### Making Changes to Your App
+## Deploy to a DigitalOcean Droplet (Nginx)
 
-If you followed the steps to fork the repo and used your own copy when deploying the app, you can push changes to your fork and see App Platform automatically re-deploy the update to your app. During these automatic deployments, your application will never pause or stop serving request because App Platform offers zero-downtime deployments.
+1. Create a small Ubuntu LTS Droplet. For a static landing page, a basic low-cost plan is sufficient.
+2. Point your domain's DNS `A` record to the Droplet IPv4 address. Add an `AAAA` record only if IPv6 is configured on the Droplet.
+3. Connect over SSH and install Nginx:
 
-Here's an example code change you can make for this app:
+```bash
+sudo apt update
+sudo apt install -y nginx
+sudo mkdir -p /var/www/your-brand
+```
 
-1. Edit code within the repository
-1. Commit the change to the `main` branch. Normally it's a better practice to create a new branch for your change and then merge that branch to `main` after review, but for this demo you can commit to the `main` branch directly.
-1. Visit https://cloud.digitalocean.com/apps and navigate to your sample app.
-1. You should see a "Building..." progress indicator, just like when you first created the app.
-1. Once the build completes successfully, click the **Live App** link in the header and you should see your updated application running. You may need to force refresh the page in your browser (e.g. using **Shift+Reload**).
+4. Upload the contents of this folder to `/var/www/your-brand/`. From your local computer, one option is:
 
-### Learn More
+```bash
+scp -r ./* root@YOUR_DROPLET_IP:/var/www/your-brand/
+```
 
-You can learn more about the App Platform and how to manage and update your application at https://www.digitalocean.com/docs/app-platform/.
+5. Create an Nginx site configuration:
 
-## Deleting the App
+```bash
+sudo nano /etc/nginx/sites-available/your-brand
+```
 
-When you no longer need this sample application running live, you can delete it by following these steps:
-1. Visit the Apps control panel at https://cloud.digitalocean.com/apps.
-2. Navigate to the sample app.
-3. In the **Settings** tab, click **Destroy**.
+Paste, replacing `example.de` with your domain:
 
-**Note: If you do not delete your app, charges for using DigitalOcean services will continue to accrue.**
+```nginx
+server {
+    listen 80;
+    listen [::]:80;
+    server_name example.de www.example.de;
+
+    root /var/www/your-brand;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~* \.(css|js|svg|png|jpg|jpeg|webp|ico)$ {
+        expires 7d;
+        add_header Cache-Control "public";
+    }
+}
+```
+
+6. Enable the site and validate Nginx:
+
+```bash
+sudo ln -s /etc/nginx/sites-available/your-brand /etc/nginx/sites-enabled/your-brand
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+7. Enable HTTPS using Let's Encrypt / Certbot:
+
+```bash
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d example.de -d www.example.de
+```
+
+Follow the prompts and test renewal:
+
+```bash
+sudo certbot renew --dry-run
+```
+
+8. Visit your domain and test both languages, mobile layout, email and LinkedIn links, legal pages, and HTTPS.
+
+### Alternative: DigitalOcean App Platform
+
+You can also deploy this as a static site using DigitalOcean App Platform. Connect a GitHub repository containing these files, select Static Site, set the source directory to `/`, and deploy. Add your custom domain in the App Platform settings and follow the DNS instructions shown there. This avoids managing an operating-system server.
+
+## Suggested next improvements
+
+- Replace the working brand with the selected name and matching domain.
+- Add a real project/case study only after you have permission and a verifiable result.
+- Add a clearly scoped paid Infrastructure Check offer and a short FAQ.
+- Consider a contact form only when you have a suitable form handler and privacy notice.
