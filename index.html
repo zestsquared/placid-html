@@ -6,27 +6,30 @@
   <meta name="theme-color" content="#101b18">
   <meta name="description" content="Placid Systems – unabhängige Infrastruktur, Automatisierung und IT-Modernisierung für kleine Unternehmen.">
   <title>Placid Systems — Your IT should be boring.</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
-<body data-theme="placid" data-lang="de">
+<body data-theme="placid" data-lang="de" data-perspective="human">
   <a class="skip-link" href="#main" data-de="Zum Inhalt springen" data-en="Skip to content">Zum Inhalt springen</a>
   <header class="site-header">
     <a class="brand" href="#" aria-label="Placid Systems Startseite">
-      <span class="brand-mark">P<span>.</span></span><span class="brand-name">PLACID <b>SYSTEMS</b></span>
+      <img class="brand-logo" src="assets/placidp.svg" alt=""><span class="brand-name">PLACID <b>SYSTEMS</b></span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#services" data-de="Leistungen" data-en="Services">Leistungen</a>
+      <a href="#offers" data-de="Pakete" data-en="Packages">Pakete</a>
       <a href="#approach" data-de="Ansatz" data-en="Approach">Ansatz</a>
       <a href="#about" data-de="Über uns" data-en="About">Über uns</a>
       <a href="#contact" data-de="Kontakt" data-en="Contact">Kontakt</a>
     </nav>
     <div class="controls">
-      <div class="mode-control" role="group" aria-label="Visual mode">
-        <button class="mode-btn active" type="button" data-mode="on" aria-pressed="true">Placid <span>ON</span></button>
-        <button class="mode-btn" type="button" data-mode="off" aria-pressed="false">Placid <span>OFF</span></button>
+      <div class="perspective-control" role="group" aria-label="Content perspective">
+        <button class="perspective-btn active" type="button" data-perspective-choice="human" aria-pressed="true">Human</button>
+        <button class="perspective-btn" type="button" data-perspective-choice="technology" aria-pressed="false">Technology</button>
       </div>
       <div class="lang-control" role="group" aria-label="Language">
         <button type="button" data-lang-choice="de" class="active" aria-pressed="true">DE</button>
@@ -42,96 +45,154 @@
       <div class="hero-image" role="img" aria-label="Misty forest landscape"></div>
       <div class="hero-shade"></div>
       <div class="hero-content wrap">
-        <p class="eyebrow" data-de="UNABHÄNGIGE IT-INFRASTRUKTUR & AUTOMATISIERUNG" data-en="INDEPENDENT IT INFRASTRUCTURE & AUTOMATION">UNABHÄNGIGE IT-INFRASTRUKTUR & AUTOMATISIERUNG</p>
-        <h1 data-de="Deine IT sollte<br><em>langweilig</em> sein." data-en="Your IT should be<br><em>boring</em>.">Deine IT sollte<br><em>langweilig</em> sein.</h1>
-        <p class="hero-lead" data-de="Genau darum geht’s. Wir machen IT-Infrastruktur zuverlässig, überschaubar und einfacher zu betreiben." data-en="That's the whole point. We make IT infrastructure reliable, manageable and easier to operate.">Genau darum geht’s. Wir machen IT-Infrastruktur zuverlässig, überschaubar und einfacher zu betreiben.</p>
-        <a class="button button-light" href="#contact" data-de="Lass uns sprechen" data-en="Let's talk">Lass uns sprechen <span>↗</span></a>
+        <p class="eyebrow" data-de="UNABHÄNGIGE IT-INFRASTRUKTUR & AUTOMATISIERUNG" data-en="INDEPENDENT IT INFRASTRUCTURE & AUTOMATION" data-technology-de="ENGINEERING · BETRIEB · AUTOMATISIERUNG" data-technology-en="ENGINEERING · OPERATIONS · AUTOMATION">UNABHÄNGIGE IT-INFRASTRUKTUR & AUTOMATISIERUNG</p>
+        <h1 data-de="Deine IT sollte<br><em>langweilig</em> sein." data-en="Your IT should be<br><em>boring</em>." data-technology-de="Eine robuste<br><em>Systembasis.</em>" data-technology-en="A resilient<br><em>systems foundation.</em>">Deine IT sollte<br><em>langweilig</em> sein.</h1>
+        <p class="hero-lead" data-de="Genau darum geht’s. Wir machen IT-Infrastruktur zuverlässig, überschaubar und einfacher zu betreiben." data-en="That's the whole point. We make IT infrastructure reliable, manageable and easier to operate." data-technology-de="Wir prüfen Abhängigkeiten, Betriebszustände und Automatisierungspunkte – und richten Systeme auf nachvollziehbaren, wartbaren Betrieb aus." data-technology-en="We map dependencies, operational states and automation opportunities, then engineer systems for observable, maintainable operation.">Genau darum geht’s. Wir machen IT-Infrastruktur zuverlässig, überschaubar und einfacher zu betreiben.</p>
+        <a class="button button-light" href="#contact" data-de="Lass uns sprechen" data-en="Let's talk" data-technology-de="Technisches Gespräch vereinbaren" data-technology-en="Discuss your technical environment">Lass uns sprechen <span>↗</span></a>
       </div>
-      <div class="hero-note"><span class="pulse"></span><span data-de="Weniger IT-Drama. Mehr Kontrolle." data-en="Less IT drama. More control.">Weniger IT-Drama. Mehr Kontrolle.</span></div>
+      <div class="hero-note"><span class="pulse"></span><span data-de="Weniger IT-Drama. Mehr Kontrolle." data-en="Less IT drama. More control." data-technology-de="Messbar. Überwacht. Wartbar." data-technology-en="Observable. Monitored. Maintainable.">Weniger IT-Drama. Mehr Kontrolle.</span></div>
     </section>
 
     <section class="intro section wrap">
-      <div class="section-index">01 / THE IDEA</div>
+      <div class="section-index" data-technology-de="01 / SYSTEMZIEL" data-technology-en="01 / SYSTEM OBJECTIVE">01 / THE IDEA</div>
       <div class="intro-copy">
-        <h2 data-de="Komplexe IT.<br><em>Ruhiger Kopf.</em>" data-en="Complex IT.<br><em>Placid minds.</em>">Komplexe IT.<br><em>Ruhiger Kopf.</em></h2>
+        <h2 data-de="Komplexe IT.<br><em>Ruhiger Kopf.</em>" data-en="Complex IT.<br><em>Placid minds.</em>" data-technology-de="Komplexe IT.<br><em>Klare Architektur.</em>" data-technology-en="Complex IT.<br><em>Clear architecture.</em>">Komplexe IT.<br><em>Ruhiger Kopf.</em></h2>
       </div>
       <div class="intro-text">
-        <p data-de="Technologie soll dein Geschäft unterstützen – nicht ständig Aufmerksamkeit verlangen. Wir helfen kleinen Unternehmen, ihre bestehende Infrastruktur in den Griff zu bekommen, sinnvoll weiterzuentwickeln und wiederkehrende Arbeit zu automatisieren." data-en="Technology should support your business — not constantly demand attention. We help small businesses get control of their existing infrastructure, improve it sensibly and automate repetitive work.">Technologie soll dein Geschäft unterstützen – nicht ständig Aufmerksamkeit verlangen. Wir helfen kleinen Unternehmen, ihre bestehende Infrastruktur in den Griff zu bekommen, sinnvoll weiterzuentwickeln und wiederkehrende Arbeit zu automatisieren.</p>
-        <a class="text-link" href="#approach" data-de="Unser Ansatz" data-en="How we work">Unser Ansatz <span>↗</span></a>
+        <p data-de="Technologie soll dein Geschäft unterstützen – nicht ständig Aufmerksamkeit verlangen. Wir helfen kleinen Unternehmen, ihre bestehende Infrastruktur in den Griff zu bekommen, sinnvoll weiterzuentwickeln und wiederkehrende Arbeit zu automatisieren." data-en="Technology should support your business — not constantly demand attention. We help small businesses get control of their existing infrastructure, improve it sensibly and automate repetitive work." data-technology-de="Wir erfassen vorhandene Systeme, Abhängigkeiten und manuelle Abläufe. Daraus leiten wir priorisierte Änderungen an Konfiguration, Plattformen und Automatisierung ab – passend zu Betriebsanforderungen und Ressourcen." data-technology-en="We map existing systems, dependencies and manual workflows, then prioritize configuration, platform and automation changes against operational requirements and available resources.">Technologie soll dein Geschäft unterstützen – nicht ständig Aufmerksamkeit verlangen. Wir helfen kleinen Unternehmen, ihre bestehende Infrastruktur in den Griff zu bekommen, sinnvoll weiterzuentwickeln und wiederkehrende Arbeit zu automatisieren.</p>
+        <a class="text-link" href="#approach" data-de="Unser Ansatz" data-en="How we work" data-technology-de="Technisches Vorgehen" data-technology-en="Engineering approach">Unser Ansatz <span>↗</span></a>
       </div>
     </section>
 
     <section class="services section" id="services">
       <div class="wrap">
-        <div class="section-top"><div class="section-index">02 / WHAT WE DO</div><p data-de="Klar umrissene Leistungen. Keine IT-Wundertüten." data-en="Clearly scoped services. No IT mystery boxes.">Klar umrissene Leistungen. Keine IT-Wundertüten.</p></div>
-        <h2 data-de="IT, die ihren<br><em>Job macht.</em>" data-en="IT that simply<br><em>does its job.</em>">IT, die ihren<br><em>Job macht.</em></h2>
+        <div class="section-top"><div class="section-index" data-technology-de="02 / ENGINEERED SERVICES" data-technology-en="02 / ENGINEERED SERVICES">02 / WHAT WE DO</div><p data-de="Klar umrissene Leistungen. Keine IT-Wundertüten." data-en="Clearly scoped services. No IT mystery boxes." data-technology-de="Definierte Leistungsumfänge. Nachvollziehbare Ergebnisse und klare Betriebsgrenzen." data-technology-en="Defined service scopes. Traceable deliverables and explicit operational boundaries.">Klar umrissene Leistungen. Keine IT-Wundertüten.</p></div>
+        <h2 data-de="IT, die ihren<br><em>Job macht.</em>" data-en="IT that simply<br><em>does its job.</em>" data-technology-de="IT mit klarer<br><em>Betriebslogik.</em>" data-technology-en="IT with a clear<br><em>operating model.</em>">IT, die ihren<br><em>Job macht.</em></h2>
         <div class="service-grid">
           <article class="service-card">
-            <span class="service-no">01</span><div class="service-icon">⌁</div>
-            <h3 data-de="Infrastruktur-Check" data-en="Infrastructure Check">Infrastruktur-Check</h3>
-            <p data-de="Ein klarer Blick auf Server, Systeme, Backups und Risiken. Du erhältst konkrete Prioritäten statt eines 80-seitigen Audit-Romans." data-en="A clear look at servers, systems, backups and risks. You get practical priorities, not an 80-page audit novel.">Ein klarer Blick auf Server, Systeme, Backups und Risiken. Du erhältst konkrete Prioritäten statt eines 80-seitigen Audit-Romans.</p>
+            <span class="service-no">01</span><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="7" rx="3.5"/><rect x="7" y="20.5" width="34" height="7" rx="3.5"/><rect x="7" y="31" width="34" height="7" rx="3.5"/></svg></div>
+            <h3 data-de="Infrastruktur-Check" data-en="Infrastructure Check" data-technology-de="Systeminventar &amp; Risikoanalyse" data-technology-en="System inventory &amp; risk assessment">Infrastruktur-Check</h3>
+            <p data-de="Ein klarer Blick auf Server, Systeme, Backups und Risiken. Du erhältst konkrete Prioritäten statt eines 80-seitigen Audit-Romans." data-en="A clear look at servers, systems, backups and risks. You get practical priorities, not an 80-page audit novel." data-technology-de="Erfassung von Hosts, Plattformen, Abhängigkeiten und Backup-Pfaden. Ergebnisse werden nach Auswirkung und technischer Dringlichkeit priorisiert." data-technology-en="Inventory hosts, platforms, dependencies and backup paths. Findings are prioritized by impact and technical urgency.">Ein klarer Blick auf Server, Systeme, Backups und Risiken. Du erhältst konkrete Prioritäten statt eines 80-seitigen Audit-Romans.</p>
             <span class="service-arrow">↗</span>
           </article>
           <article class="service-card">
-            <span class="service-no">02</span><div class="service-icon">◉</div>
-            <h3 data-de="Monitoring & Zuverlässigkeit" data-en="Monitoring & Reliability">Monitoring & Zuverlässigkeit</h3>
-            <p data-de="Probleme erkennen, bevor sie zum Ausfall werden. Verfügbarkeit, Ressourcen und Backup-Status im Blick – mit sinnvollen Alarmen." data-en="Spot problems before they become outages. Keep availability, resources and backup status in view — with alerts that matter.">Probleme erkennen, bevor sie zum Ausfall werden. Verfügbarkeit, Ressourcen und Backup-Status im Blick – mit sinnvollen Alarmen.</p>
+            <span class="service-no">02</span><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="2" fill="currentColor" stroke="none"/></svg></div>
+            <h3 data-de="Monitoring &amp; Zuverlässigkeit" data-en="Monitoring &amp; Reliability" data-technology-de="Observability &amp; Alarmierung" data-technology-en="Observability &amp; alerting">Monitoring & Zuverlässigkeit</h3>
+            <p data-de="Probleme erkennen, bevor sie zum Ausfall werden. Verfügbarkeit, Ressourcen und Backup-Status im Blick – mit sinnvollen Alarmen." data-en="Spot problems before they become outages. Keep availability, resources and backup status in view — with alerts that matter." data-technology-de="Überwachung von Erreichbarkeit, Systemmetriken und Backup-Zuständen mit signalbasierten Schwellenwerten und verwertbaren Alarmen." data-technology-en="Monitor reachability, system metrics and backup states using signal-based thresholds and actionable alerts.">Probleme erkennen, bevor sie zum Ausfall werden. Verfügbarkeit, Ressourcen und Backup-Status im Blick – mit sinnvollen Alarmen.</p>
             <span class="service-arrow">↗</span>
           </article>
           <article class="service-card">
-            <span class="service-no">03</span><div class="service-icon">⤴</div>
-            <h3 data-de="Automatisierung" data-en="Automation">Automatisierung</h3>
-            <p data-de="Wiederkehrende Aufgaben gehören automatisiert. Wir verbinden Systeme und bauen pragmatische Workflows, die Zeit und Fehler sparen." data-en="Repetitive tasks belong in automation. We connect systems and build pragmatic workflows that save time and reduce errors.">Wiederkehrende Aufgaben gehören automatisiert. Wir verbinden Systeme und bauen pragmatische Workflows, die Zeit und Fehler sparen.</p>
+            <span class="service-no">03</span><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="24" r="3"/><path d="M15 24h18"/><path d="M31 18l8 6-8 6"/><circle cx="38" cy="24" r="3"/></svg></div>
+            <h3 data-de="Automatisierung" data-en="Automation" data-technology-de="Workflows &amp; Systemintegration" data-technology-en="Workflows &amp; system integration">Automatisierung</h3>
+            <p data-de="Wiederkehrende Aufgaben gehören automatisiert. Wir verbinden Systeme und bauen pragmatische Workflows, die Zeit und Fehler sparen." data-en="Repetitive tasks belong in automation. We connect systems and build pragmatic workflows that save time and reduce errors." data-technology-de="Wir verbinden APIs und Dienste über dokumentierte Workflows mit Fehlerbehandlung, Protokollierung und kontrollierten Ausführungsrechten." data-technology-en="Connect APIs and services through documented workflows with error handling, logging and controlled execution permissions.">Wiederkehrende Aufgaben gehören automatisiert. Wir verbinden Systeme und bauen pragmatische Workflows, die Zeit und Fehler sparen.</p>
             <span class="service-arrow">↗</span>
           </article>
           <article class="service-card">
-            <span class="service-no">04</span><div class="service-icon">⌘</div>
-            <h3 data-de="Linux, Server & Container" data-en="Linux, Servers & Containers">Linux, Server & Container</h3>
-            <p data-de="Planung, Einrichtung und Modernisierung von Linux-Systemen, Proxmox-Umgebungen, Docker und VPS-Infrastruktur." data-en="Planning, setup and modernisation of Linux systems, Proxmox environments, Docker and VPS infrastructure.">Planung, Einrichtung und Modernisierung von Linux-Systemen, Proxmox-Umgebungen, Docker und VPS-Infrastruktur.</p>
+            <span class="service-no">04</span><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l14 8-14 8-14-8z"/><path d="M10 22l14 8 14-8"/><path d="M10 38l14 8 14-8"/></svg></div>
+            <h3 data-de="Linux, Server &amp; Container" data-en="Linux, Servers &amp; Containers" data-technology-de="Linux-Plattformen &amp; Virtualisierung" data-technology-en="Linux platforms &amp; virtualization">Linux, Server & Container</h3>
+            <p data-de="Planung, Einrichtung und Modernisierung von Linux-Systemen, Proxmox-Umgebungen, Docker und VPS-Infrastruktur." data-en="Planning, setup and modernisation of Linux systems, Proxmox environments, Docker and VPS infrastructure." data-technology-de="Konfiguration und Lifecycle-Betrieb von Linux-Hosts, Proxmox-Clustern, Docker-Containern und VPS – inklusive Ressourcen- und Update-Strategie." data-technology-en="Configure and lifecycle-manage Linux hosts, Proxmox clusters, Docker containers and VPS instances, including resource and update strategies.">Planung, Einrichtung und Modernisierung von Linux-Systemen, Proxmox-Umgebungen, Docker und VPS-Infrastruktur.</p>
             <span class="service-arrow">↗</span>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="image-break" aria-label="Forest detail"><div class="image-break-caption" data-de="Technologie soll sich richtig anfühlen." data-en="Technology should feel right.">Technologie soll sich richtig anfühlen.</div></section>
+    <section class="image-break" aria-label="Forest detail"><div class="image-break-caption" data-de="Technologie soll sich richtig anfühlen." data-en="Technology should feel right." data-technology-de="Beobachtbarkeit reduziert operative Unsicherheit." data-technology-en="Observability reduces operational uncertainty.">Technologie soll sich richtig anfühlen.</div></section>
+
+    <section class="reality section" id="reality-check">
+  <div class="wrap">
+    <div class="section-top">
+      <div class="section-index" data-de="DER ABSTAND" data-en="BREATHING ROOM" data-technology-de="WAS LOSWIRD" data-technology-en="WHAT IS REALLY HAPPENING">DER ABSTAND</div>
+      <p data-de="Ein bisschen Luft." data-en="A little breathing room." data-technology-de="Was wirklich dahinter steckt." data-technology-en="What is really behind it.">Ein bisschen Luft.</p>
+    </div>
+    <div class="reality-grid">
+      <div class="perspective-block" data-perspective-block="human">
+        <p class="reality-kicker" data-de="DEINE IT" data-en="YOUR IT">DEINE IT</p>
+        <h2 data-de="Ruhe ist auch<br><em>Leistung.</em>" data-en="Calm is<br><em>performance.</em>">Ruhe ist auch<br><em>Leistung.</em></h2>
+        <p class="reality-scope" data-de="Gute IT soll nicht auffallen. Sie soll sich in den Hintergrund ziehen, damit Sie Ihren Tag, Ihr Geschäft und Ihre Woche leben können." data-en="Good IT shouldn't announce itself. It should step into the background so you can live your day, your business and your week.">Gute IT soll nicht auffallen. Sie soll sich in den Hintergrund ziehen, damit Sie Ihren Tag, Ihr Geschäft und Ihre Woche leben können.</p>
+        <p class="reality-scope" data-de="Wenn Technologie Rippchen erzeugt, wird alles andere unruhig: eine unerwartete Rechnung, ein morgendlicher Ausfall, eine Entscheidung, bei der Sie nicht wissen, was stimmt. Wenn nicht, bleibt der Tag einfach normal." data-en="When technology ripples, everything else starts to tremble: an unexpected bill, a failed morning, a decision you can't make because you don't know what's true. When it doesn't, the day simply stays normal.">Wenn Technologie Rippchen erzeugt, wird alles andere unruhig: eine unerwartete Rechnung, ein morgendlicher Ausfall, eine Entscheidung, bei der Sie nicht wissen, was stimmt. Wenn nicht, bleibt der Tag einfach normal.</p>
+        <p class="reality-scope" data-de="Sie müssen Ihre Infrastruktur nicht verstehen, um sie zu vertrauen. Sie müssen nur wissen, dass sich etwas ändert, bevor es zu Ihrem Problem wird." data-en="You don't have to understand your infrastructure to trust it. You only need to know that if something changes, it will be noticed before it becomes your problem.">Sie müssen Ihre Infrastruktur nicht verstehen, um sie zu vertrauen. Sie müssen nur wissen, dass sich etwas ändert, bevor es zu Ihrem Problem wird.</p>
+      </div>
+      <div class="perspective-block" data-perspective-block="technology">
+        <p class="reality-kicker" data-de="WAS WIR ANSCHAUT" data-en="WHAT WE LOOK AT">WAS WIR ANSCHAUT</p>
+        <h2 data-de="Was sich unter der<br><em>Oberfläche bewegt.</em>" data-en="What is actually<br><em>moving underneath.</em>">Was sich unter der<br><em>Oberfläche bewegt.</em></h2>
+        <div class="roll" role="group" aria-label="Fragen an Ihr IT-Setup">
+          <div class="roll-track"><div class="roll-slide"><p data-de="Wenn Ihre IT-Person zwei Wochen weg wäre: Was würde zuerst klemmen — und wer würde es lösen?" data-en="If your IT person were away for two weeks, what would break first — and who would answer?">Wenn Ihre IT-Person zwei Wochen weg wäre: Was würde zuerst klemmen — und wer würde es lösen?</p></div><div class="roll-slide"><p data-de="Wann haben Sie zuletzt einen Restore wirklich getestet, statt anzunehmen, dass der Backup lief?" data-en="When did you last actually test a restore, rather than assume the backup ran?">Wann haben Sie zuletzt einen Restore wirklich getestet, statt anzunehmen, dass der Backup lief?</p></div><div class="roll-slide"><p data-de="Welche Abonnements zahlen Sie und nutzen kaum?" data-en="Which subscriptions are you paying for and barely using?">Welche Abonnements zahlen Sie und nutzen kaum?</p></div><div class="roll-slide"><p data-de="Welche manuelle Aufgabe frisst weiterhin etwa eine Tag pro Woche und sich selbst automatisieren ließe?" data-en="What manual task still eats around a day a week and could run itself?">Welche manuelle Aufgabe frisst weiterhin etwa eine Tag pro Woche und sich selbst automatisieren ließe?</p></div><div class="roll-slide"><p data-de="Wie viel Ihrer IT lebt in einem Kopf?" data-en="How much of your IT lives in one person's head?">Wie viel Ihrer IT lebt in einem Kopf?</p></div><div class="roll-slide"><p data-de="Wenn Ihre IT-Person zwei Wochen weg wäre: Was würde zuerst klemmen — und wer würde es lösen?" data-en="If your IT person were away for two weeks, what would break first — and who would answer?">Wenn Ihre IT-Person zwei Wochen weg wäre: Was würde zuerst klemmen — und wer würde es lösen?</p></div><div class="roll-slide"><p data-de="Wann haben Sie zuletzt einen Restore wirklich getestet, statt anzunehmen, dass der Backup lief?" data-en="When did you last actually test a restore, rather than assume the backup ran?">Wann haben Sie zuletzt einen Restore wirklich getestet, statt anzunehmen, dass der Backup lief?</p></div><div class="roll-slide"><p data-de="Welche Abonnements zahlen Sie und nutzen kaum?" data-en="Which subscriptions are you paying for and barely using?">Welche Abonnements zahlen Sie und nutzen kaum?</p></div><div class="roll-slide"><p data-de="Welche manuelle Aufgabe frisst weiterhin etwa eine Tag pro Woche und sich selbst automatisieren ließe?" data-en="What manual task still eats around a day a week and could run itself?">Welche manuelle Aufgabe frisst weiterhin etwa eine Tag pro Woche und sich selbst automatisieren ließe?</p></div><div class="roll-slide"><p data-de="Wie viel Ihrer IT lebt in einem Kopf?" data-en="How much of your IT lives in one person's head?">Wie viel Ihrer IT lebt in einem Kopf?</p></div></div>
+        </div>
+        <p class="reality-scope" data-de="Wenn eine Frage bei Ihnen Pause macht, ist das die Lücke. Die Pakete unten sind für unterschiedliche Versionen davon gedacht — von einem leichten, automatisierten Grundansatz bis zur Betreuung im Betrieb. Beginnen Sie dort, wo die Lücke liegt." data-en="If one of those questions makes you pause, that's the gap. The packages below are sized for different versions of it — from a light, automated baseline to hands-on operation. Start where the gap is.">Wenn eine Frage bei Ihnen Pause macht, ist das die Lücke. Die Pakete unten sind für unterschiedliche Versionen davon gedacht — von einem leichten, automatisierten Grundansatz bis zur Betreuung im Betrieb. Beginnen Sie dort, wo die Lücke liegt.</p>
+        <a class="button button-dark" href="#offers" data-de="Die Pakete ansehen" data-en="See the packages">Die Pakete ansehen</a>
+        <p class="reality-scope"><a class="text-link" href="tech-stack.html" data-de="Technisch tiefer: Tech Stack" data-en="Technically deeper: Tech Stack">Technisch tiefer: Tech Stack <span>↗</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="offers section" id="offers">
+      <div class="wrap">
+        <div class="section-top"><div class="section-index" data-de="DIE ANGEBOTE" data-en="THE OFFERS" data-technology-de="PAKETE / BETRIEBSUMFANG" data-technology-en="PACKAGES / SERVICE SCOPE">THE OFFERS</div><p data-de="Klare Pakete. Klarer Preis. Klarer Umfang." data-en="Clear packages. Clear price. Clear scope." data-technology-de="Definierte Service-Stufen. Leistungsumfang vor Start vereinbart." data-technology-en="Defined service tiers. Scope agreed before delivery.">Klare Pakete. Klarer Preis. Klarer Umfang.</p></div>
+        <h2 data-de="Was du<br><em>brauchst.</em>" data-en="What you<br><em>need.</em>" data-technology-de="Betrieb nach<br><em>Leistungsstufe.</em>" data-technology-en="Operations by<br><em>service tier.</em>">Was du<br><em>brauchst.</em></h2>
+        <div class="offers-grid">
+          <article class="offer-card">
+            <span class="offer-no">01</span><h3>Infrastructure Reality Check</h3><p class="offer-price">€199 once</p>
+            <p class="offer-scope" data-de="Ein einmaliger Check mit Befunden, Prioritäten und praktischen Empfehlungen." data-en="A one-off assessment with findings, priorities and practical recommendations." data-technology-de="Einmalige Prüfung von Systembestand, Architektur, Backup-Pfaden und technischen Risiken. Ergebnis: dokumentierte Befunde und priorisierte Empfehlungen." data-technology-en="One-time review of system inventory, architecture, backup paths and technical risks, delivered as documented findings and prioritized recommendations.">Ein einmaliger Check mit Befunden, Prioritäten und praktischen Empfehlungen.</p>
+            <p class="offer-note" data-de="Umfang und Ergebnisse vor Beauftragung abstimmen." data-en="Agree scope and deliverables before booking." data-technology-de="Prüftiefe, Zugänge und Ergebnisformat vorab festlegen." data-technology-en="Define assessment depth, access requirements and report format in advance.">Umfang und Ergebnisse vor Beauftragung abstimmen.</p>
+          </article>
+          <article class="offer-card">
+            <span class="offer-no">02</span><h3>Placid Monitor Essentials</h3><p class="offer-price">from €79/month*</p>
+            <p class="offer-scope" data-de="Kern-Monitoring für Verfügbarkeit, Ressourcen und Backup-Status – mit sinnvollen Alarmen." data-en="Core monitoring for availability, resources and backup status, with meaningful alerts." data-technology-de="Basis-Metriken und Zustandsprüfungen für vereinbarte Systeme, inklusive Alarmierung bei definierten Grenzwerten." data-technology-en="Baseline metrics and health checks for agreed systems, including alerts against defined thresholds.">Kern-Monitoring für Verfügbarkeit, Ressourcen und Backup-Status – mit sinnvollen Alarmen.</p>
+            <p class="offer-note" data-de="* Mindestumfang und überwachte Systeme festlegen." data-en="* Define minimum scope and monitored systems." data-technology-de="* Metriken, Intervalle, Aufbewahrung und Alarmkanäle festlegen." data-technology-en="* Define metrics, intervals, retention and alert channels.">* Mindestumfang und überwachte Systeme festlegen.</p>
+          </article>
+          <article class="offer-card">
+            <span class="offer-no">03</span><h3>Placid Monitor</h3><p class="offer-price">from €199/month</p>
+            <p class="offer-scope" data-de="Erweitertes Monitoring und Betriebsbegleitung für einen stabilen Alltag." data-en="Extended monitoring and operational support for stable day-to-day operations." data-technology-de="Erweiterte Metrik- und Ereignisüberwachung, abgestimmte Alarmwege sowie vereinbarte operative Prüfungen und Reaktionsgrenzen." data-technology-en="Extended metrics and event monitoring, agreed alert routing, and defined operational checks and response boundaries.">Erweitertes Monitoring und Betriebsbegleitung für einen stabilen Alltag.</p>
+            <p class="offer-note" data-de="Leistungszeiten und Reaktionsumfang festlegen." data-en="Define service hours and response scope." data-technology-de="Systemumfang, Ruf-/Alarmwege und Verantwortlichkeiten dokumentieren." data-technology-en="Document system scope, escalation paths and responsibilities.">Leistungszeiten und Reaktionsumfang festlegen.</p>
+          </article>
+          <article class="offer-card">
+            <span class="offer-no">04</span><h3>Managed Infrastructure</h3><p class="offer-price">from €499/month</p>
+            <p class="offer-scope" data-de="Betreuung und Weiterentwicklung der Infrastruktur mit klar vereinbarten Zuständigkeiten." data-en="Infrastructure care and evolution with clearly agreed responsibilities." data-technology-de="Laufender Betrieb vereinbarter Plattformen: Updates, Konfigurationspflege, Backup-Prüfungen und dokumentierte Änderungen gemäß Betriebsvereinbarung." data-technology-en="Ongoing operation of agreed platforms: updates, configuration maintenance, backup checks and documented changes under an explicit service agreement.">Betreuung und Weiterentwicklung der Infrastruktur mit klar vereinbarten Zuständigkeiten.</p>
+            <p class="offer-note" data-de="Systeme, Wartungsfenster und Zuständigkeiten definieren." data-en="Define systems, maintenance windows and responsibilities." data-technology-de="Servicegrenzen, Wartungsfenster, Zugriffsmodell und Eskalation vorab definieren." data-technology-en="Define service boundaries, maintenance windows, access model and escalation in advance.">Systeme, Wartungsfenster und Zuständigkeiten definieren.</p>
+          </article>
+        </div>
+        <p class="offers-note" data-de="Preise sind Richtpreise. * ab-Preis abhängig vom vereinbarten Umfang. Endgültige Leistungen werden vor Beauftragung festgelegt." data-en="Prices are indicative. * Starting price depends on agreed scope. Final deliverables are defined before booking." data-technology-de="Preisannahmen und technische Servicegrenzen werden nach Systemumfang, Abhängigkeiten und Betriebsanforderungen konkretisiert." data-technology-en="Pricing assumptions and technical service boundaries are finalized against system scope, dependencies and operational requirements.">Preise sind Richtpreise. * ab-Preis abhängig vom vereinbarten Umfang. Endgültige Leistungen werden vor Beauftragung festgelegt.</p>
+      </div>
+    </section>
 
     <section class="approach section wrap" id="approach">
-      <div class="section-index">03 / OUR APPROACH</div>
+      <div class="section-index" data-technology-de="03 / TECHNISCHE ENTSCHEIDUNGEN" data-technology-en="03 / TECHNICAL DECISIONS">03 / OUR APPROACH</div>
       <div class="approach-main">
-        <h2 data-de="Keine Religion.<br><em>Gute Entscheidungen.</em>" data-en="No vendor religion.<br><em>Good decisions.</em>">Keine Religion.<br><em>Gute Entscheidungen.</em></h2>
-        <p class="approach-lead" data-de="Cloud, Self-hosted oder hybrid? Es gibt keine universelle Antwort. Es gibt nur die Lösung, die zu deinem Unternehmen passt." data-en="Cloud, self-hosted or hybrid? There is no universal answer. There is only the solution that fits your business.">Cloud, Self-hosted oder hybrid? Es gibt keine universelle Antwort. Es gibt nur die Lösung, die zu deinem Unternehmen passt.</p>
+        <h2 data-de="Keine Religion.<br><em>Gute Entscheidungen.</em>" data-en="No vendor religion.<br><em>Good decisions.</em>" data-technology-de="Keine Plattformbindung.<br><em>Saubere Architektur.</em>" data-technology-en="No platform dogma.<br><em>Sound architecture.</em>">Keine Religion.<br><em>Gute Entscheidungen.</em></h2>
+        <p class="approach-lead" data-de="Cloud, Self-hosted oder hybrid? Es gibt keine universelle Antwort. Es gibt nur die Lösung, die zu deinem Unternehmen passt." data-en="Cloud, self-hosted or hybrid? There is no universal answer. There is only the solution that fits your business." data-technology-de="Wir vergleichen Cloud-, Self-hosted- und hybride Architekturen anhand von Abhängigkeiten, Schutzbedarf, Betriebsaufwand, Wiederherstellbarkeit und Gesamtkosten." data-technology-en="We compare cloud, self-hosted and hybrid architectures against dependencies, protection requirements, operational effort, recoverability and total cost.">Cloud, Self-hosted oder hybrid? Es gibt keine universelle Antwort. Es gibt nur die Lösung, die zu deinem Unternehmen passt.</p>
         <div class="approach-columns">
-          <p data-de="Unsere Erfahrung reicht von Linux- und Open-Source-Infrastruktur über Virtualisierung bis zu modernen Workplace- und Cloud-Umgebungen – darunter Proxmox, Microsoft 365, Google Workspace und Google Cloud." data-en="Our experience spans Linux and open-source infrastructure, virtualisation, and modern workplace and cloud environments — including Proxmox, Microsoft 365, Google Workspace and Google Cloud.">Unsere Erfahrung reicht von Linux- und Open-Source-Infrastruktur über Virtualisierung bis zu modernen Workplace- und Cloud-Umgebungen – darunter Proxmox, Microsoft 365, Google Workspace und Google Cloud.</p>
-          <p data-de="Wir verkaufen dir keine Plattform. Wir betrachten Anforderungen, bestehende Systeme und wirtschaftliche Realität – und helfen dir, die passende Technologie zuverlässig zu betreiben." data-en="We don't sell you a platform. We look at your requirements, existing systems and business reality — then help you run the right technology reliably.">Wir verkaufen dir keine Plattform. Wir betrachten Anforderungen, bestehende Systeme und wirtschaftliche Realität – und helfen dir, die passende Technologie zuverlässig zu betreiben.</p>
+          <p data-de="Unsere Erfahrung reicht von Linux- und Open-Source-Infrastruktur über Virtualisierung bis zu modernen Workplace- und Cloud-Umgebungen – darunter Proxmox, Microsoft 365, Google Workspace und Google Cloud." data-en="Our experience spans Linux and open-source infrastructure, virtualisation, and modern workplace and cloud environments — including Proxmox, Microsoft 365, Google Workspace and Google Cloud." data-technology-de="Wir integrieren Linux- und Open-Source-Dienste, Proxmox-Virtualisierung sowie Microsoft-365-, Google-Workspace- und Google-Cloud-Umgebungen über dokumentierte Identitäts-, Netzwerk-, Backup- und Betriebsprozesse." data-technology-en="We integrate Linux and open-source services, Proxmox virtualization, and Microsoft 365, Google Workspace and Google Cloud through documented identity, network, backup and operations workflows.">Unsere Erfahrung reicht von Linux- und Open-Source-Infrastruktur über Virtualisierung bis zu modernen Workplace- und Cloud-Umgebungen – darunter Proxmox, Microsoft 365, Google Workspace und Google Cloud.</p>
+          <p data-de="Wir verkaufen dir keine Plattform. Wir betrachten Anforderungen, bestehende Systeme und wirtschaftliche Realität – und helfen dir, die passende Technologie zuverlässig zu betreiben." data-en="We don't sell you a platform. We look at your requirements, existing systems and business reality — then help you run the right technology reliably." data-technology-de="Technologieentscheidungen werden gegen bestehende Schnittstellen, Migrationspfade, Betriebsverantwortung und laufende Kosten geprüft. Ziel ist eine wartbare Konfiguration ohne unnötige Herstellerbindung." data-technology-en="Technology choices are evaluated against existing interfaces, migration paths, operational ownership and recurring costs. The goal is a maintainable configuration without unnecessary vendor lock-in.">Wir verkaufen dir keine Plattform. Wir betrachten Anforderungen, bestehende Systeme und wirtschaftliche Realität – und helfen dir, die passende Technologie zuverlässig zu betreiben.</p>
         </div>
-        <div class="principle"><span>“</span><p data-de="Deine Infrastruktur. Deine Entscheidung. Unser Job ist, dass sie funktioniert." data-en="Your infrastructure. Your choice. Our job is to make it work.">Deine Infrastruktur. Deine Entscheidung. Unser Job ist, dass sie funktioniert.</p></div>
+        <div class="principle"><span>“</span><p data-de="Deine Infrastruktur. Deine Entscheidung. Unser Job ist, dass sie funktioniert." data-en="Your infrastructure. Your choice. Our job is to make it work." data-technology-de="Deine Infrastruktur. Deine Architekturentscheidung. Unser Auftrag: sicherer, dokumentierter und wartbarer Betrieb." data-technology-en="Your infrastructure. Your architecture decision. Our job: secure, documented and maintainable operations.">Deine Infrastruktur. Deine Entscheidung. Unser Job ist, dass sie funktioniert.</p></div>
       </div>
     </section>
 
     <section class="about section" id="about">
       <div class="about-photo" role="img" aria-label="Mountain landscape"></div>
       <div class="about-copy">
-        <div class="section-index">04 / ABOUT PLACID</div>
-        <h2 data-de="Klein genug,<br><em>um zuzuhören.</em>" data-en="Small enough<br><em>to listen.</em>">Klein genug,<br><em>um zuzuhören.</em></h2>
-        <p data-de="Placid Systems ist ein unabhängiger IT-Spezialist mit Fokus auf Infrastruktur, Automatisierung und Modernisierung. Bei Bedarf arbeiten wir mit einem Netzwerk erfahrener Fachleute zusammen – und sagen offen, wo Spezialwissen gefragt ist." data-en="Placid Systems is an independent IT specialist focused on infrastructure, automation and modernisation. Where needed, we work with a trusted network of professionals — and are upfront when specialist expertise is required.">Placid Systems ist ein unabhängiger IT-Spezialist mit Fokus auf Infrastruktur, Automatisierung und Modernisierung. Bei Bedarf arbeiten wir mit einem Netzwerk erfahrener Fachleute zusammen – und sagen offen, wo Spezialwissen gefragt ist.</p>
-        <p data-de="Keine aufgeblasenen Versprechen. Keine unnötige Komplexität. Einfach gute technische Arbeit und klare Kommunikation." data-en="No inflated promises. No unnecessary complexity. Just solid technical work and clear communication.">Keine aufgeblasenen Versprechen. Keine unnötige Komplexität. Einfach gute technische Arbeit und klare Kommunikation.</p>
+        <div class="section-index" data-technology-de="04 / BETRIEBSMODELL" data-technology-en="04 / OPERATING MODEL">04 / ABOUT PLACID</div>
+        <h2 data-de="Klein genug,<br><em>um zuzuhören.</em>" data-en="Small enough<br><em>to listen.</em>" data-technology-de="Unabhängig im Betrieb.<br><em>Gezielt im Einsatz.</em>" data-technology-en="Independent operations.<br><em>Deliberate delivery.</em>">Klein genug,<br><em>um zuzuhören.</em></h2>
+        <p data-de="Placid Systems ist ein unabhängiger IT-Spezialist mit Fokus auf Infrastruktur, Automatisierung und Modernisierung. Bei Bedarf arbeiten wir mit einem Netzwerk erfahrener Fachleute zusammen – und sagen offen, wo Spezialwissen gefragt ist." data-en="Placid Systems is an independent IT specialist focused on infrastructure, automation and modernisation. Where needed, we work with a trusted network of professionals — and are upfront when specialist expertise is required." data-technology-de="Placid Systems plant und betreibt Infrastruktur, Automatisierung und Modernisierung unabhängig von einem einzelnen Hersteller. Für Spezialdisziplinen koordinieren wir qualifizierte Fachleute und definieren Schnittstellen sowie Verantwortlichkeiten transparent." data-technology-en="Placid Systems engineers and operates infrastructure, automation and modernization without dependence on a single vendor. For specialist disciplines, we coordinate qualified experts and define interfaces and ownership transparently.">Placid Systems ist ein unabhängiger IT-Spezialist mit Fokus auf Infrastruktur, Automatisierung und Modernisierung. Bei Bedarf arbeiten wir mit einem Netzwerk erfahrener Fachleute zusammen – und sagen offen, wo Spezialwissen gefragt ist.</p>
+        <p data-de="Keine aufgeblasenen Versprechen. Keine unnötige Komplexität. Einfach gute technische Arbeit und klare Kommunikation." data-en="No inflated promises. No unnecessary complexity. Just solid technical work and clear communication." data-technology-de="Änderungen werden begründet, dokumentiert und innerhalb vereinbarter Zuständigkeiten umgesetzt. Abhängigkeiten, Grenzen und offene Risiken werden explizit benannt." data-technology-en="Changes are justified, documented and implemented within agreed responsibilities. Dependencies, constraints and open risks are stated explicitly.">Keine aufgeblasenen Versprechen. Keine unnötige Komplexität. Einfach gute technische Arbeit und klare Kommunikation.</p>
       </div>
     </section>
 
     <section class="contact section wrap" id="contact">
-      <div class="section-index">05 / START A CONVERSATION</div>
+      <div class="section-index" data-technology-de="05 / TECHNISCHES SCOPING" data-technology-en="05 / TECHNICAL SCOPING">05 / START A CONVERSATION</div>
       <div class="contact-main">
-        <h2 data-de="Was könnte<br><em>ruhiger laufen?</em>" data-en="What could run<br><em>more smoothly?</em>">Was könnte<br><em>ruhiger laufen?</em></h2>
-        <p data-de="Erzähl uns, was dich beschäftigt. Ein erstes Gespräch muss nicht kompliziert sein." data-en="Tell us what's on your mind. An initial conversation doesn't need to be complicated.">Erzähl uns, was dich beschäftigt. Ein erstes Gespräch muss nicht kompliziert sein.</p>
-        <a class="button button-dark" href="mailto:hello@placidsystems.de">hello@placidsystems.de <span>↗</span></a>
+        <h2 data-de="Was könnte<br><em>ruhiger laufen?</em>" data-en="What could run<br><em>more smoothly?</em>" data-technology-de="Welche Systeme<br><em>brauchen Klärung?</em>" data-technology-en="Which systems<br><em>need attention?</em>">Was könnte<br><em>ruhiger laufen?</em></h2>
+        <p data-de="Erzähl uns, was dich beschäftigt. Ein erstes Gespräch muss nicht kompliziert sein." data-en="Tell us what's on your mind. An initial conversation doesn't need to be complicated." data-technology-de="Beschreibe deine Plattformen, Symptome oder Betriebsanforderungen. Im Erstgespräch grenzen wir Umgebung, Abhängigkeiten und nächsten technischen Schritt ab." data-technology-en="Describe your platforms, symptoms or operational requirements. In an initial call, we scope the environment, dependencies and next technical step.">Erzähl uns, was dich beschäftigt. Ein erstes Gespräch muss nicht kompliziert sein.</p>
+        <a class="button button-dark" href="mailto:hello@placidsystems.de" data-de="hello@placidsystems.de" data-en="hello@placidsystems.de" data-technology-de="Technische Anforderungen senden" data-technology-en="Send technical requirements">hello@placidsystems.de <span>↗</span></a>
       </div>
-      <div class="contact-aside"><span class="big-dot"></span><p data-de="München · Deutschland<br>Remote deutschlandweit" data-en="Munich · Germany<br>Remote across Germany">München · Deutschland<br>Remote deutschlandweit</p></div>
+      <div class="contact-aside"><span class="big-dot"></span><p data-de="München · Deutschland<br>Remote deutschlandweit" data-en="Munich · Germany<br>Remote across Germany" data-technology-de="München · Deutschland<br>Remote deutschlandweit · projektbezogen" data-technology-en="Munich · Germany<br>Remote across Germany · project-based">München · Deutschland<br>Remote deutschlandweit</p></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="#"><span class="brand-mark">P<span>.</span></span><span class="brand-name">PLACID <b>SYSTEMS</b></span></a>
+    <a class="brand footer-brand" href="#"><img class="brand-logo" src="assets/placidp.svg" alt=""><span class="brand-name">PLACID <b>SYSTEMS</b></span></a>
     <p>© <span id="year"></span> Placid Systems</p>
     <div><a href="impressum.html" data-de="Impressum" data-en="Legal notice">Impressum</a><a href="datenschutz.html" data-de="Datenschutz" data-en="Privacy">Datenschutz</a></div>
   </footer>

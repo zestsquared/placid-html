@@ -1,24 +1,28 @@
 # Placid Systems — static website
 
-A super bilingual (German/English) static website for DigitalOcean App Platform Static Sites or any ordinary web server.
+A bilingual (German/English) static website for DigitalOcean App Platform Static Sites or any ordinary web server.
 
 ## Included
 
-* `index.html` — main website
-* `styles.css` — responsive layout and Placid ON/OFF visual themes
-* `script.js` — language/theme controls and mobile navigation
+* `index.html` — the website, with Human / Technology perspectives and four offers
+* `styles.css` — responsive layout and Human/Technology visual themes
+* `script.js` — language, visual-theme, perspective and mobile navigation controls
+* `assets/placidp.svg` and `assets/favicon.svg` — brand assets
 * `impressum.html`, `datenschutz.html` — legal-page working templates; **not ready for publication**
-* `assets/favicon.svg` — favicon
+
+## Human / Technology
+
+Human is the default and preserves the human-facing copy. Technology provides a paired technical explanation of the same topics in German and English, with a restrained deep green/charcoal palette. The perspective switch does not change the service, offer names, prices, or contact destination.
+
+The Placid ON/OFF visual switch is separate: OFF uses grayscale brutalist architecture imagery instead of the nature imagery. The selected perspective and visual theme are stored in browser `localStorage` as `placid-perspective` and `placid-mode`; language is stored as `placid-language`.
+
+## Offers
+
+The offers section lists Infrastructure Reality Check (€199 once), Placid Monitor Essentials (from €79/month*), Placid Monitor (from €199/month), and Managed Infrastructure (from €499/month). Draft scope copy is present for review. Confirm the final inclusions, especially for monthly starting prices, before publication.
 
 ## Run locally
 
-Open `index.html` in a browser, or use a local static server:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit http://localhost:8000.
+Open `index.html`, or run `python -m http.server 8000` and visit http://localhost:8000.
 
 ## Deploy to DigitalOcean App Platform
 
@@ -29,35 +33,15 @@ Then visit http://localhost:8000.
 5. No build command is required. Use `/` as the output directory if the form requests one.
 6. Deploy, then attach your custom domain when ready.
 
-## Placid ON / OFF
+## External assets and publication checklist
 
-The toggle changes the visual presentation without changing the content:
+Brutalist/nature photos are loaded from Unsplash and fonts from Google Fonts; the requests require an internet connection and contact third parties. Review licensing and privacy implications before publication.
 
-* **ON** uses atmospheric nature imagery and a deep green palette.
-* **OFF** uses a clean, restrained technical palette with no remote background photography.
-
-The preference and language are saved in browser `localStorage`. The site remains usable if storage is unavailable.
-
-## Temporary external assets
-
-The current visual theme uses placeholder images hosted by Unsplash (`images.unsplash.com`) and Google Fonts. They require an internet connection and cause requests to third-party servers. Replace them with your own licensed images and preferably self-host the fonts before production if you want to minimise third-party requests.
-
-To replace the images, edit the three CSS variables at the top of `styles.css`:
-
-* `--hero-image`
-* `--break-image`
-* `--about-image`
-
-The OFF theme intentionally hides the photos.
-
-## Before going public — important checklist
-
-* Replace `hello@placidsystems.de` if this is not your final mailbox.
+* Confirm the offer scope and terms, especially what monthly starting prices include.
+* Replace `hello@placidsystems.de` if this is not the final mailbox.
 * Verify company name, legal form, business address and contact details.
-* Complete `impressum.html` and `datenschutz.html` with accurate details; obtain appropriate legal review.
-* Review external Google Fonts and Unsplash requests and the privacy notice.
-* Check all copy, contact details, domain and social links.
-* Add a real contact method and, if desired, LinkedIn/company profile links.
+* Complete the legal templates with accurate details and obtain appropriate review.
+* Review all copy, links, domain, and social profiles.
 
 This package deliberately does not invent personal, business-registration or legal information.
 

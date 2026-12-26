@@ -1,0 +1,30 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="312 49.90625 610.796875 613.3906249999998" width="606.0325203252032" height="610">
+	<defs>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="m1053.04 180v476.28h-635.04v-476.28z"/>
+		</clipPath>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp2">
+			<path d="m534.34 294.96l162.62-96.73 165.05 92.51 2.37 189.2-162.62 96.72-165.06-92.51z"/>
+		</clipPath>
+	</defs>
+	<style>
+		.s0 { fill: #000000 } 
+		.s1 { fill: #ffffff } 
+	</style>
+	<g id="Clip-Path" clip-path="url(#cp1)">
+		<g>
+			<g>
+				<path class="s0" d="m536.7 483.94l79.03 43.06v118.51l-79.03-43.06z"/>
+				<path class="s0" d="m534.34 294.96l162.62-96.73 165.05 92.51 2.37 189.2-162.62 96.72-165.06-92.51z"/>
+				<g id="Clip-Path" clip-path="url(#cp2)">
+					<g>
+						<path class="s1" d="m775.97 332.33l-83.77 48.69v111.03l83.77-48.69z"/>
+						<path class="s1" d="m615.71 342.03l7.02 3.31v186.86l-7.02 3.31z"/>
+						<path class="s1" d="m867 279.58l0.65 8-168.87 97.09-6.59-4.59z"/>
+						<path class="s1" d="m790.53 241.65l0.65 8-168.86 97.09-6.59-4.59z"/>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

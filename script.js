@@ -1,39 +1,100 @@
 (() => {
   const body = document.body;
-  const modeButtons = [...document.querySelectorAll("[data-mode]")];
+  const perspectiveButtons = [...document.querySelectorAll("[data-perspective-choice]")];
   const langButtons = [...document.querySelectorAll("[data-lang-choice]")];
-  const setMode = mode => {
-    body.dataset.theme = mode === "off" ? "off" : "placid";
-    modeButtons.forEach(btn => {
-      const active = btn.dataset.mode === mode;
+
+  const renderCopy = () => {
+    const language = body.dataset.lang || "de";
+    const perspective = body.dataset.perspective || "human";
+    document.querySelectorAll("[data-de][data-en]").forEach(el => {
+      const technologyValue = el.getAttribute(`data-technology-${language}`);
+      const value = perspective === "technology" && technologyValue !== null
+        ? technologyValue
+        : el.getAttribute(`data-${language}`);
+      if (value === null) return;
+
+      if (/<\/?[a-z][\s\S]*>/i.test(value)) {
+        el.innerHTML = value;
+        return;
+      }
+      const arrow = [...el.children].find(child => child.tagName === "SPAN" && child.textContent.trim() === "↗");
+      if (arrow) {
+        const textNode = [...el.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
+        if (textNode) textNode.nodeValue = `${value} `;
+        else el.insertBefore(document.createTextNode(`${value} `), arrow);
+      } else {
+        el.textContent = value;
+      }
+    });
+    document.querySelectorAll("[data-perspective-block]").forEach(block => {
+      block.hidden = block.dataset.perspectiveBlock !== perspective;
+    });
+  };
+
+  const aboutPhoto = document.querySelector(".about-photo");
+  const aboutImages = [
+    "https://images.unsplash.com/photo-1757921103458-de3a9bb5458c?auto=format&fit=crop&w=1800&q=85",
+    "https://images.unsplash.com/photo-1784407089139-0ea7d4c10c0d?auto=format&fit=crop&w=2200&q=85",
+    "https://images.unsplash.com/photo-1759661030081-285e363a9135?auto=format&fit=crop&w=2000&q=85"
+  ];
+  let aboutIndex = 0;
+  let aboutTimer = null;
+
+  const stopAboutSlideshow = () => {
+    if (aboutTimer) { clearInterval(aboutTimer); aboutTimer = null; }
+  };
+
+  const startAboutSlideshow = () => {
+    stopAboutSlideshow();
+    if (!aboutPhoto || body.dataset.perspective !== "technology") return;
+    aboutTimer = setInterval(() => {
+      aboutPhoto.style.opacity = "0";
+      setTimeout(() => {
+        aboutIndex = (aboutIndex + 1) % aboutImages.length;
+        aboutPhoto.style.backgroundImage = `url("${aboutImages[aboutIndex]}")`;
+        aboutPhoto.style.opacity = "1";
+      }, 350);
+    }, 10000);
+  };
+
+  const setPerspective = perspective => {
+    const next = perspective === "technology" ? "technology" : "human";
+    body.dataset.perspective = next;
+    if (next === "technology") { startAboutSlideshow(); }
+    else { stopAboutSlideshow(); if (aboutPhoto) { aboutPhoto.style.backgroundImage = ""; aboutPhoto.style.opacity = ""; } }
+    perspectiveButtons.forEach(btn => {
+      const active = btn.dataset.perspectiveChoice === next;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
-    try { localStorage.setItem("placid-mode", mode); } catch (_) {}
+    renderCopy();
+    try { localStorage.setItem("placid-perspective", next); } catch (_) {}
   };
+
   const setLanguage = lang => {
     const language = lang === "en" ? "en" : "de";
     body.dataset.lang = language;
     document.documentElement.lang = language;
-    document.querySelectorAll("[data-de][data-en]").forEach(el => {
-      const value = el.dataset[language];
-      if (value !== undefined) el.innerHTML = value;
-    });
     langButtons.forEach(btn => {
       const active = btn.dataset.langChoice === language;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
+    renderCopy();
     try { localStorage.setItem("placid-language", language); } catch (_) {}
   };
-  modeButtons.forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+
+  perspectiveButtons.forEach(btn => btn.addEventListener("click", () => setPerspective(btn.dataset.perspectiveChoice)));
   langButtons.forEach(btn => btn.addEventListener("click", () => setLanguage(btn.dataset.langChoice)));
+  let savedPerspective = "human";
+  let savedLanguage = "de";
   try {
-    setMode(localStorage.getItem("placid-mode") || "on");
-    setLanguage(localStorage.getItem("placid-language") || "de");
-  } catch (_) {
-    setMode("on"); setLanguage("de");
-  }
+    savedPerspective = localStorage.getItem("placid-perspective") || "human";
+    savedLanguage = localStorage.getItem("placid-language") || "de";
+  } catch (_) {}
+  setLanguage(savedLanguage);
+  setPerspective(savedPerspective);
+
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
