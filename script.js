@@ -26,6 +26,13 @@
         el.textContent = value;
       }
     });
+    document.querySelectorAll("[data-placeholder-de],[data-placeholder-en]").forEach(el => {
+      const technologyValue = el.getAttribute(`data-technology-placeholder-${language}`);
+      const value = perspective === "technology" && technologyValue !== null
+        ? technologyValue
+        : el.getAttribute(`data-placeholder-${language}`);
+      if (value !== null) el.placeholder = value;
+    });
     document.querySelectorAll("[data-perspective-block]").forEach(block => {
       block.hidden = block.dataset.perspectiveBlock !== perspective;
     });
