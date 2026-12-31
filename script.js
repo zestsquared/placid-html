@@ -6,36 +6,47 @@
   const renderCopy = () => {
     const language = body.dataset.lang || "de";
     const perspective = body.dataset.perspective || "human";
-    document.querySelectorAll("[data-de][data-en]").forEach(el => {
-      const technologyValue = el.getAttribute(`data-technology-${language}`);
-      const value = perspective === "technology" && technologyValue !== null
-        ? technologyValue
+    const changed = [];
+    document.querySelectorAll("[data-de][data-en], [data-systems-de][data-systems-en]").forEach(el => {
+      const beforeText = el.textContent;
+      const systemsValue = el.getAttribute(`data-systems-${language}`);
+      const value = perspective === "systems" && systemsValue !== null
+        ? systemsValue
         : el.getAttribute(`data-${language}`);
       if (value === null) return;
 
       if (/<\/?[a-z][\s\S]*>/i.test(value)) {
         el.innerHTML = value;
-        return;
-      }
-      const arrow = [...el.children].find(child => child.tagName === "SPAN" && child.textContent.trim() === "↗");
-      if (arrow) {
-        const textNode = [...el.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
-        if (textNode) textNode.nodeValue = `${value} `;
-        else el.insertBefore(document.createTextNode(`${value} `), arrow);
       } else {
-        el.textContent = value;
+        const arrow = [...el.children].find(child => child.tagName === "SPAN" && child.textContent.trim() === "↗");
+        if (arrow) {
+          const textNode = [...el.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
+          if (textNode) textNode.nodeValue = `${value} `;
+          else el.insertBefore(document.createTextNode(`${value} `), arrow);
+        } else {
+          el.textContent = value;
+        }
       }
+      if (el.textContent !== beforeText) changed.push(el);
     });
     document.querySelectorAll("[data-placeholder-de],[data-placeholder-en]").forEach(el => {
-      const technologyValue = el.getAttribute(`data-technology-placeholder-${language}`);
-      const value = perspective === "technology" && technologyValue !== null
-        ? technologyValue
+      const systemsPlaceholder = el.getAttribute(`data-systems-placeholder-${language}`);
+      const value = perspective === "systems" && systemsPlaceholder !== null
+        ? systemsPlaceholder
         : el.getAttribute(`data-placeholder-${language}`);
       if (value !== null) el.placeholder = value;
+    });
+    document.querySelectorAll("[data-aria-label-de]").forEach(el => {
+      const systemsLabel = el.getAttribute(`data-aria-label-systems-${language}`);
+      const value = perspective === "systems" && systemsLabel !== null
+        ? systemsLabel
+        : el.getAttribute(`data-aria-label-${language}`);
+      if (value !== null) el.setAttribute("aria-label", value);
     });
     document.querySelectorAll("[data-perspective-block]").forEach(block => {
       block.hidden = block.dataset.perspectiveBlock !== perspective;
     });
+    return changed;
   };
 
   const aboutPhoto = document.querySelector(".about-photo");
@@ -53,7 +64,7 @@
 
   const startAboutSlideshow = () => {
     stopAboutSlideshow();
-    if (!aboutPhoto || body.dataset.perspective !== "technology") return;
+    if (!aboutPhoto || body.dataset.perspective !== "systems") return;
     aboutTimer = setInterval(() => {
       aboutPhoto.style.opacity = "0";
       setTimeout(() => {
@@ -64,17 +75,26 @@
     }, 10000);
   };
 
-  const setPerspective = perspective => {
-    const next = perspective === "technology" ? "technology" : "human";
+  const setPerspective = (perspective, animate = false) => {
+    const previous = body.dataset.perspective || "human";
+    const next = perspective === "systems" ? "systems" : "human";
     body.dataset.perspective = next;
-    if (next === "technology") { startAboutSlideshow(); }
-    else { stopAboutSlideshow(); if (aboutPhoto) { aboutPhoto.style.backgroundImage = ""; aboutPhoto.style.opacity = ""; } }
+    stopAboutSlideshow();
+    if (aboutPhoto) { aboutPhoto.style.backgroundImage = ""; aboutPhoto.style.opacity = ""; }
     perspectiveButtons.forEach(btn => {
       const active = btn.dataset.perspectiveChoice === next;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
-    renderCopy();
+    const changed = renderCopy();
+    if (animate && previous !== next) {
+      changed.forEach(el => {
+        el.classList.remove("is-copy-changed");
+        void el.offsetWidth;
+        el.classList.add("is-copy-changed");
+      });
+    }
+    document.dispatchEvent(new CustomEvent("placid:perspective", { detail: { perspective: next } }));
     try { localStorage.setItem("placid-perspective", next); } catch (_) {}
   };
 
@@ -88,19 +108,24 @@
       btn.setAttribute("aria-pressed", String(active));
     });
     renderCopy();
+    document.dispatchEvent(new CustomEvent("placid:language", { detail: { language } }));
     try { localStorage.setItem("placid-language", language); } catch (_) {}
   };
 
-  perspectiveButtons.forEach(btn => btn.addEventListener("click", () => setPerspective(btn.dataset.perspectiveChoice)));
+  document.addEventListener("placid:set-language", (event) => setLanguage(event.detail.language));
+  document.addEventListener("placid:set-perspective", (event) => setPerspective(event.detail.perspective, true));
+
+  perspectiveButtons.forEach(btn => btn.addEventListener("click", () => setPerspective(btn.dataset.perspectiveChoice, true)));
   langButtons.forEach(btn => btn.addEventListener("click", () => setLanguage(btn.dataset.langChoice)));
   let savedPerspective = "human";
   let savedLanguage = "de";
   try {
     savedPerspective = localStorage.getItem("placid-perspective") || "human";
+    if (savedPerspective === "technology") savedPerspective = "systems";
     savedLanguage = localStorage.getItem("placid-language") || "de";
   } catch (_) {}
   setLanguage(savedLanguage);
-  setPerspective(savedPerspective);
+  setPerspective(savedPerspective, false);
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();

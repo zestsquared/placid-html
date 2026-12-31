@@ -1,0 +1,484 @@
+#offers {
+  --ps-forest: #263D30;
+  --ps-warm: #F5F5EF;
+  --ps-charcoal: #202522;
+  --ps-stone: #D8DED8;
+  --ps-line: rgba(38, 61, 48, .24);
+  --ps-muted: rgba(32, 37, 34, .78);
+    --ps-soft: rgba(32, 37, 34, .9);
+  background: var(--ps-stone);
+  color: var(--ps-charcoal);
+}
+
+#offers .ps-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 14px;
+}
+
+#offers .ps-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+  background: rgba(245, 245, 239, .55);
+}
+
+#offers .ps-switch button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ps-muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#offers .ps-switch button.active {
+  background: var(--ps-forest);
+  color: var(--ps-warm);
+}
+
+#offers .ps-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#offers .ps-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 236px;
+  padding: 22px 20px;
+  border: 1px solid var(--ps-line);
+  background: var(--ps-warm);
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+#offers .ps-card:hover {
+  border-color: var(--ps-forest);
+}
+
+#offers .ps-card:focus-visible {
+  outline: 2px solid var(--ps-forest);
+  outline-offset: 3px;
+}
+
+#offers .ps-card-no {
+  color: var(--ps-muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.2px;
+}
+
+#offers .ps-card-kicker {
+  margin: 0;
+  color: var(--ps-accent);
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+#offers .ps-card h3 {
+  margin: 8px 0 8px;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  font-weight: 600;
+}
+
+#offers .ps-card-sub {
+  margin: 0 0 16px;
+  color: var(--ps-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#offers .ps-card-price {
+  margin: auto 0 12px;
+  font: 500 18px 'DM Mono', monospace;
+  letter-spacing: -.3px;
+}
+
+#offers .ps-card-price span {
+  margin-left: 4px;
+  color: var(--ps-muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+#offers .ps-card-more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ps-line);
+  color: var(--ps-forest);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+#offers .ps-card-more svg {
+  width: 14px;
+  height: 14px;
+}
+
+#offers .ps-dialog {
+  width: min(92vw, 760px);
+  max-width: 760px;
+  max-height: 85dvh;
+  padding: 0;
+  border: 1px solid rgba(38, 61, 48, .35);
+  background: var(--ps-warm);
+  color: var(--ps-charcoal);
+  overflow: auto;
+  box-shadow: 0 18px 50px rgba(32, 37, 34, .16);
+}
+
+#offers .ps-dialog::backdrop {
+  background: rgba(32, 37, 34, .62);
+}
+
+#offers .ps-dialog[open] {
+  animation: ps-dialog-in 180ms ease-out;
+}
+
+#offers .ps-dialog[open]::backdrop {
+  animation: ps-backdrop-in 180ms ease-out;
+}
+
+@keyframes ps-dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ps-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#offers .ps-dialog-headbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-start;
+  padding: 12px 12px 0;
+  background: var(--ps-warm);
+}
+
+#offers .ps-back {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--ps-line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+#offers .ps-back-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+}
+
+#offers .ps-back-logo {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+    object-position: center;
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+#offers .ps-back-arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  color: var(--ps-forest);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 180ms ease;
+}
+
+#offers .ps-back:hover .ps-back-logo,
+#offers .ps-back:focus-visible .ps-back-logo {
+  opacity: 0;
+}
+
+#offers .ps-back:hover .ps-back-arrow,
+#offers .ps-back:focus-visible .ps-back-arrow {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+@media (hover: none) {
+  #offers .ps-back-logo { opacity: 0; }
+  #offers .ps-back-arrow { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+#offers .ps-dialog-body {
+  padding: 10px 32px 32px;
+}
+
+#offers .ps-dialog-switch {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 18px;
+}
+
+#offers .ps-dialog-switch button {
+  padding: 7px 12px;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ps-muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#offers .ps-dialog-switch button.active {
+  border-color: var(--ps-forest);
+  background: var(--ps-forest);
+  color: var(--ps-warm);
+}
+
+#offers .ps-dialog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin: 0 0 18px;
+}
+
+#offers .ps-lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ps-muted);
+  font: 10px 'DM Mono', monospace;
+}
+
+#offers .ps-lang-switch button {
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ps-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+#offers .ps-lang-switch button.active {
+  color: var(--ps-forest);
+  font-weight: 700;
+}
+
+#offers .ps-kicker {
+  margin: 0 0 8px;
+  color: var(--ps-forest);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+#offers .ps-dialog-body h2 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+
+#offers .ps-offer-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+
+#offers .ps-offer-switch button {
+  padding: 8px 10px;
+  border: 1px solid var(--ps-line);
+  background: transparent;
+  color: var(--ps-charcoal);
+  font: 11px 'DM Mono', monospace;
+  cursor: pointer;
+}
+
+#offers .ps-offer-switch button span {
+  color: var(--ps-muted);
+}
+
+#offers .ps-offer-switch button.active {
+  border-color: var(--ps-forest);
+  background: var(--ps-forest);
+  color: var(--ps-warm);
+}
+
+#offers .ps-offer-switch button.active span { color: var(--ps-warm); }
+
+#offers .ps-price {
+  margin: 0 0 14px;
+  font: 500 22px 'DM Mono', monospace;
+  letter-spacing: -.4px;
+}
+
+#offers .ps-price span {
+  margin-left: 6px;
+  color: var(--ps-muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+#offers .ps-desc {
+  margin: 0 0 22px;
+  color: var(--ps-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+#offers .ps-dialog-body h3 {
+  margin: 24px 0 8px;
+  color: var(--ps-forest);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+#offers .ps-dialog-body ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  color: var(--ps-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+#offers .ps-dialog-body li { margin: 0 0 4px; }
+
+#offers .ps-conditions {
+  margin: 18px 0 22px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--ps-forest);
+  background: rgba(216, 222, 216, .55);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#offers .ps-contact {
+  display: inline-block;
+  padding: 12px 16px;
+  background: var(--ps-forest);
+  color: var(--ps-warm);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#offers .ps-contact:hover { background: #1b2e23; }
+
+@media (max-width: 900px) {
+  #offers .ps-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  #offers .ps-cards { grid-template-columns: 1fr; }
+  #offers .ps-tools { justify-content: flex-start; }
+  #offers .ps-dialog {
+    width: 100%;
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto auto 0;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+  }
+  #offers .ps-dialog-body { padding: 8px 22px calc(28px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #offers .ps-card,
+  #offers .ps-back-logo,
+  #offers .ps-back-arrow,
+  #offers .ps-dialog[open],
+  #offers .ps-dialog[open]::backdrop {
+    transition: none;
+    animation: none;
+  }
+}
+
+#offers .ps-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 20px;
+}
+
+#offers .ps-quick-col h3 {
+  margin: 0 0 8px;
+  color: var(--ps-forest);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+#offers .ps-quick-col ul,
+#offers .ps-quick-col p {
+  margin: 0;
+  color: var(--ps-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#offers .ps-quick-col ul {
+  padding-left: 16px;
+}
+
+#offers .ps-quick-col li { margin: 0 0 2px; }
+
+#offers .ps-quick-copy {
+  margin: -6px 0 18px;
+  color: var(--ps-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+#offers .ps-specs {
+  display: inline-block;
+  padding: 11px 14px;
+  border: 1px solid var(--ps-forest);
+  color: var(--ps-forest);
+  text-decoration: none;
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+
+#offers .ps-specs:hover {
+  background: var(--ps-forest);
+  color: var(--ps-warm);
+}
+
+@media (max-width: 650px) {
+  #offers .ps-quick { grid-template-columns: 1fr; }
+}
+
+body[data-perspective="systems"] #offers{--ps-forest:#a7c39e;--ps-warm:#10201b;--ps-charcoal:#e8efe8;--ps-stone:#182a24;--ps-line:rgba(232,239,232,.18);--ps-muted:rgba(232,239,232,.68);--ps-soft:rgba(232,239,232,.82);--ps-accent:#a7c39e}
+body[data-perspective="systems"] #offers .ps-dialog::backdrop{background:rgba(0,0,0,.8)}
+body[data-perspective="systems"] #offers .ps-dialog{border-color:var(--ps-line)}
+body[data-perspective="systems"] #offers .ps-conditions{background:rgba(232,239,232,.08)}
+body[data-perspective="systems"] #offers .ps-back-logo{filter:invert(1)}
